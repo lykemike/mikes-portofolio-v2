@@ -1,103 +1,95 @@
+"use client";
+
+import { Button } from "@/components/ui/button";
+import { TypeAnimation } from "react-type-animation";
+import { Mail } from "lucide-react";
+import Link from "next/link";
 import Image from "next/image";
+import DownloadButton from "@/components/download-button";
 
 export default function Home() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
+    <div className="relative z-20 w-full max-w-4xl mx-auto mt-16 px-7 md:mt-24 lg:mt-10 p-6 space-y-6">
+      <div className="flex flex-col items-center md:flex-row md:gap-8">
+        <div className="relative w-full md:w-1/2 z-10">
+          <div>
+            <TypeAnimation
+              sequence={[
+                "Hello, I'm",
+                1000,
+                "こんにちは、私は",
+                500,
+                "Bonjour, je suis",
+                500,
+                "Hola, soy",
+                500,
+                "안녕하세요",
+                500,
+                "Ciao, sono",
+                500,
+                "Hallo, ich bin",
+                500,
+                "你好，我是",
+                500,
+                "Halo, saya",
+                500,
+                "Kumusta, ako si",
+                500,
+                "Hello, I'm",
+                500,
+                () => {
+                  console.log("Sequence completed");
+                },
+              ]}
+              preRenderFirstString={true}
+              speed={40}
+              wrapper="span"
+              cursor={true}
+              repeat={0}
+              style={{ fontSize: "2em", display: "inline-block" }}
             />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+            <h1 className="mb-5 text-4xl font-semibold leading-tight md:text-4xl lg:text-5xl">
+              Mike.
+            </h1>
+          </div>
+
+          <p className="mb-6 text-base text-neutral-600 text-justify pr-4 md:pr-0">
+            {`I’m a Software Engineer based in Tangerang, Indonesia with 2–3 years
+            of experience in web development. My focus is on building responsive
+            and modern websites, and I’m always interested in learning and
+            adapting to new programming languages and technologies. Beyond web
+            development, I’m very interested in the aviation industry and eager
+            to explore opportunities where I can combine my technical skills
+            with this passion.`}
+          </p>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+        <div className="relative w-full mt-10 md:flex md:w-1/2 md:mt-0 md:justify-end">
+          <div className="relative z-30 px-10 md:px-0">
+            <Image
+              src="/grad.png"
+              alt="About"
+              width={790}
+              height={1189}
+              className="relative z-30 w-full aspect-[790/1189] md:max-w-md mx-auto"
+              priority // optional, for faster LCP
+            />
+          </div>
+          <div className="absolute bottom-0 right-0 z-20 w-full h-full lg:h-[500px] translate-x-0 -translate-y-px border border-dashed rounded-2xl bg-gradient-to-r from-white via-neutral-50 to-white border-neutral-300"></div>
+        </div>
+      </div>
+
+      <div className="flex flex-wrap items-center gap-4 md:flex-row">
+        <Link href="/contact">
+          <Button
+            className="rounded-lg shadow-none hover:cursor-pointer"
+            size="lg"
+          >
+            Contact Me Here <Mail />
+          </Button>
+        </Link>
+
+        <DownloadButton />
+      </div>
     </div>
   );
 }
